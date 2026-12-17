@@ -1,0 +1,32 @@
+GET /api/status -> HTTP 200
+{"status":"ok","sistema":"SCA"}
+GET /api/disciplinas -> HTTP 401
+POST /api/login -> HTTP 200
+POST /api/disciplinas/criar -> HTTP 200
+{"mensagem":"Operação realizada com sucesso."}
+POST /api/disciplinas/criar -> HTTP 400
+{"mensagem":"Código já cadastrado."}
+GET /api/disciplinas -> HTTP 200
+{"colunas":["ID","Código","Nome","Créditos","Carga horária","Descrição","Pré-requisitos (IDs)","Situação"],"linhas":[["1","SCA101","Programação Back-End","5","80","Dados fictícios de demonstração","","Ativa"]]}
+POST /api/alunos/criar -> HTTP 200
+{"mensagem":"Operação realizada com sucesso."}
+POST /api/professores/criar -> HTTP 200
+{"mensagem":"Operação realizada com sucesso."}
+POST /api/periodos/criar -> HTTP 200
+{"mensagem":"Operação realizada com sucesso."}
+POST /api/periodos/abrir -> HTTP 200
+{"mensagem":"Operação realizada com sucesso."}
+POST /api/professores/habilitar -> HTTP 200
+{"mensagem":"Operação realizada com sucesso."}
+POST /api/disponibilidade/criar -> HTTP 200
+{"mensagem":"Operação realizada com sucesso."}
+POST /api/turmas/criar -> HTTP 200
+{"mensagem":"Operação realizada com sucesso."}
+POST /api/matriculas/criar -> HTTP 200
+{"mensagem":"Operação realizada com sucesso."}
+POST /api/turmas/confirmar -> HTTP 400
+{"mensagem":"RN-04: mínimo de 10 alunos."}
+GET /api/matriculas -> HTTP 200
+{"colunas":["ID","Aluno ID","Aluno","Turma","Disciplina","Período","P1","P2","P3","Frequência %","Média P1/P2","Média final","Status"],"linhas":[["1","1","Aluno Demonstração","T001","Programação Back-End","SEM-DEMO","","","","0.00","","","Ativa"]]}
+GET /api/turmas -> HTTP 200
+{"colunas":["ID","Código","Turma","Disciplina","Professor","Período","Dia","Início","Fim","Local","Capacidade","Inscritos ativos","Status"],"linhas":[["1","T001","Turma de Demonstração","Programação Back-End","Docente Demonstração","SEM-DEMO","Monday","08:00","10:00","Sala 01","50","1","Planejada"]]}

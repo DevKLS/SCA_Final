@@ -1,0 +1,23 @@
+@startuml
+actor Professor
+participant "HomeController / API" as UI
+participant ScaService as S
+participant Repositorio as R
+participant ScaDbContext as DB
+participant ValidadorPrazoLancamento as V
+Professor -> UI: Selecionar inscrição e informar nota
+UI -> S: Executar("matriculas","nota",dados,acesso)
+S -> R: Executar(ação) [transação]
+S -> R: Consultar inscrição, turma, período e prazo
+R -> DB: Consultar entidades
+DB --> R: Dados
+R --> S: Dados
+S -> V: Validar(prazo, agora)
+V --> S: Prazo válido
+S -> R: Adicionar/atualizar Avaliacao e Auditoria
+R -> DB: SaveChanges() + commit
+DB --> R: Confirmado
+R --> S: Sucesso
+S --> UI: Sucesso
+UI --> Professor: Exibir confirmação
+@enduml

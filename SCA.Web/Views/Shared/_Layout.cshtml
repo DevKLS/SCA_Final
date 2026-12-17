@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>@ViewData["Title"] | SCA</title>
+<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" /><link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head><body>
+<header class="topbar"><div class="shell nav-line">
+<a asp-controller="Home" asp-action="Index" class="brand">SCA <span>Sistema de Controle Acadêmico</span></a>
+@if(User.Identity?.IsAuthenticated==true){<form asp-controller="Conta" asp-action="Sair" method="post"><button class="btn btn-outline-light btn-sm">Sair</button></form>}
+</div></header>
+<main class="shell content">
+@if(TempData["Sucesso"] is string ok){<div class="alert alert-success" role="status">@ok</div>}
+@if(TempData["Erro"] is string erro){<div class="alert alert-danger" role="alert">@erro</div>}
+@RenderBody()
+</main><footer class="shell foot">Instituto Infnet · Projeto de Bloco · Desenvolvimento Backend</footer>
+@await RenderSectionAsync("Scripts",required:false)
+</body></html>

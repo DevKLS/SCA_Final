@@ -1,0 +1,12 @@
+digraph SCA {
+graph [rankdir=LR,bgcolor="white",pad=.2, nodesep=.25, ranksep=.7, fontname="DejaVu Sans",label="SCA - casos de uso (RF-01 a RF-41)",labelloc=t];
+node [fontname="DejaVu Sans",fontsize=11]; edge [color="#71869a",arrowsize=.6];
+Aluno [shape=box,style=rounded]; Professor [shape=box,style=rounded]; DRA [shape=box,style=rounded]; DRH [shape=box,style=rounded]; Coord [label="Coordenação",shape=box,style=rounded]; Admin [label="Administrador",shape=box,style=rounded]; Externo [label="Sistema externo",shape=box,style=rounded];
+subgraph cluster_sca {
+ label="Sistema de Controle Acadêmico";color="#0c6470";style=rounded;node [shape=ellipse,style=filled,fillcolor="#e6f5f5"];
+ Disc [label="Gerir disciplinas e pré-requisitos\nRF01-04, 21"]; Al [label="Gerir alunos\nRF05-08"]; Doc [label="Gerir professores e afastamentos\nRF09-13"]; Disp [label="Informar disponibilidade\nRF14"]; Hab [label="Habilitar professor\nRF15"];
+ Tur [label="Gerir e alocar turmas\nRF16-18, 24"]; Ins [label="Inscrever / cancelar\nRF19-20"]; Val [label="Validar pré-requisitos, créditos e vagas\nRF21-23"]; Grade [label="Consultar grade\nRF25"]; Hist [label="Consultar / solicitar / emitir histórico\nRF26-27, 34"]; Aval [label="Consultar avaliações e frequência\nRF28,35"]; Nota [label="Lançar P1, P2 e P3\nRF29"]; Freq [label="Lançar frequência\nRF30"]; Res [label="Concluir média e resultado\nRF31-34"]; Prazo [label="Validar / definir prazos\nRF36"]; Per [label="Gerenciar períodos\nRF37"]; Auth [label="Autenticar e autorizar\nRF38-39"]; Aud [label="Registrar / consultar auditoria\nRF40"]; Api [label="Consumir API autenticada\nRF41"];
+}
+Aluno -> {Ins Grade Hist Aval Auth}; Professor -> {Disp Nota Freq Res Aval Auth}; DRA -> {Disc Al Ins Hist Auth}; DRH -> {Doc Auth}; Coord -> {Hab Tur Disp Per Prazo Auth}; Admin -> {Auth Aud}; Externo -> Api;
+Ins -> Val [style=dashed,label="«include»"]; Nota -> Prazo [style=dashed,label="«include»"]; Freq -> Prazo [style=dashed,label="«include»"]; Res -> Hist [style=dashed,label="«include»"]; 
+}

@@ -1,0 +1,25 @@
+digraph Classes {
+graph [rankdir=LR,bgcolor=white,nodesep=.35,ranksep=.9,pad=.2,fontname="DejaVu Sans"];
+node [shape=record,fontname="DejaVu Sans",fontsize=10,style=filled,fillcolor="#eef6f7",color="#14777e"]; edge [fontname="DejaVu Sans",fontsize=9,color="#587389",dir=none];
+Aluno [label="{Aluno|+Id: int\l+MatriculaAcademica: string\l+Nome: string\l+CPF: string\l+Excluido: bool\l}"];
+Professor [label="{Professor|+Id: int\l+Matricula: string\l+Nome: string\l+Titulacao: string\l+FormaContratacao: string\l+Ativo / Excluido: bool\l}"];
+Disciplina [label="{Disciplina|+Id: int\l+Codigo: string\l+Nome: string\l+Creditos: int\l+CargaHoraria: int\l+Excluido: bool\l}"];
+Turma [label="{Turma|+Id: int\l+Codigo: string\l+DiaSemana: DayOfWeek\l+HoraInicio / HoraFim: TimeOnly\l+Local: string\l+Capacidade: int\l+Status: StatusTurma\l}"];
+Periodo [label="{PeriodoAcademico|+Id: int\l+DataInicio / DataFim: DateTime\l+Status: StatusPeriodoAcademico\l|+Abrir()\l+Encerrar()\l+Cancelar()\l}"];
+Matricula [label="{Matricula|+Id: int\l+DataInscricao: DateTime\l+Status: StatusMatricula\l+MediaFinal: decimal?\l+PercentualFrequencia: decimal\l}"];
+Avaliacao [label="{Avaliacao|+Id: int\l+Tipo: TipoAvaliacao\l+Nota: decimal\l+DataLancamento: DateTime\l}"];
+Frequencia [label="{Frequencia|+Id: int\l+TotalAulas: int\l+AulasPresentes: int\l+PercentualPresenca: decimal\l|+CalcularPercentual()\l}"];
+Pre [label="{PreRequisito|+DisciplinaId: int\l+DisciplinaRequisitoId: int\l}"];
+Hab [label="{ProfessorDisciplina|+ProfessorId: int\l+DisciplinaId: int\l}"];
+Disp [label="{DisponibilidadeProfessor|+DiaSemana: DayOfWeek\l+HoraInicio / HoraFim: TimeOnly\l|+ContemHorario()\l}"];
+Af [label="{AfastamentoProfessor|+DataInicio / DataFim: DateTime\l+Motivo: string\l|+ValidarDatas()\l}"];
+Prazo [label="{PrazoLancamento|+Tipo: TipoLancamento\l+DataLimite: DateTime\l+Ativo: bool\l|+EstaDentroDoPrazo()\l}"];
+Hist [label="{HistoricoEscolar|+DataSolicitacao: DateTime\l+DataEmissao: DateTime?\l+Resultado: string\l}"];
+User [label="{ApplicationUser|+Id: string\l+NomeCompleto: string\l+AlunoId: int?\l+ProfessorId: int?\l}"];
+Aud [label="{Auditoria|+UsuarioId: string?\l+DataHora: DateTime\l+Operacao: string\l+Detalhes: string\l}"];
+Aluno -> Matricula [taillabel="1",headlabel="0..*"]; Turma -> Matricula [taillabel="1",headlabel="0..*"]; Matricula -> Avaliacao [taillabel="1",headlabel="0..3"]; Matricula -> Frequencia [taillabel="1",headlabel="0..1"];
+Disciplina -> Turma [taillabel="1",headlabel="0..*"]; Professor -> Turma [taillabel="1",headlabel="0..*"]; Periodo -> Turma [taillabel="1",headlabel="0..*"]; Periodo -> Prazo [taillabel="1",headlabel="0..*"];
+Disciplina -> Pre [taillabel="1",headlabel="0..*",label=" disciplina"]; Disciplina -> Pre [taillabel="1",headlabel="0..*",label=" requisito"];
+Professor -> Hab [taillabel="1",headlabel="0..*"]; Disciplina -> Hab [taillabel="1",headlabel="0..*"]; Professor -> Disp [taillabel="1",headlabel="0..*"]; Professor -> Af [taillabel="1",headlabel="0..*"]; Aluno -> Hist [taillabel="1",headlabel="0..*"];
+User -> Aluno [taillabel="0..1",headlabel="0..1"]; User -> Professor [taillabel="0..1",headlabel="0..1"]; User -> Aud [style=dashed,label="registro por ID"];
+}

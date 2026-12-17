@@ -1,0 +1,11 @@
+@{ ViewData["Title"]="Entrar"; }
+<div class="login-panel">
+    <p class="eyebrow">Instituição de ensino superior</p>
+    <h1>Bem-vindo ao SCA</h1><p>Acesse sua conta institucional.</p>
+    @if(ViewBag.Erro!=null){<div class="alert alert-danger">@ViewBag.Erro</div>}
+    <form asp-action="Entrar" method="post">
+        <label for="email">E-mail</label><input class="form-control mb-3" id="email" type="email" name="email" autocomplete="username" required />
+        <label for="senha">Senha</label><input class="form-control mb-4" id="senha" type="password" name="senha" autocomplete="current-password" required />
+        <button class="btn btn-primary w-100">Entrar</button>
+    </form>
+</div>

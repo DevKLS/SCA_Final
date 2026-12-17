@@ -1,0 +1,12 @@
+  SCA.Domain -> /workspace/scratch/755ba449631d/work/SCA_Final/SCA.Domain/bin/Debug/net10.0/SCA.Domain.dll
+  SCA.Application -> /workspace/scratch/755ba449631d/work/SCA_Final/SCA.Application/bin/Debug/net10.0/SCA.Application.dll
+  SCA.Infrastructure -> /workspace/scratch/755ba449631d/work/SCA_Final/SCA.Infrastructure/bin/Debug/net10.0/SCA.Infrastructure.dll
+  SCA.API -> /workspace/scratch/755ba449631d/work/SCA_Final/SCA.API/bin/Debug/net10.0/SCA.API.dll
+  SCA.Web -> /workspace/scratch/755ba449631d/work/SCA_Final/SCA.Web/bin/Debug/net10.0/SCA.Web.dll
+  SCA.Tests -> /workspace/scratch/755ba449631d/work/SCA_Final/SCA.Tests/bin/Debug/net10.0/SCA.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.35

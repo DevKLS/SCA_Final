@@ -1,0 +1,9 @@
+@model SCA.Application.DTOs.Modulo[]
+@{ ViewData["Title"]="Painel"; }
+<section class="hero"><p class="eyebrow">Controle acadêmico</p><h1>Painel de gestão</h1><p>Selecione uma área de trabalho. Perfil: <strong>@ViewBag.Perfil</strong></p></section>
+<div class="module-grid">
+    @foreach(var modulo in Model){
+        <a class="module-card" asp-action="Modulo" asp-route-id="@modulo.Codigo"><strong>@modulo.Titulo</strong><span>Acessar módulo →</span></a>
+    }
+    @if(User.IsInRole("Admin")){<a class="module-card" asp-controller="Conta" asp-action="Criar"><strong>Contas e perfis</strong><span>Cadastrar usuário →</span></a>}
+</div>

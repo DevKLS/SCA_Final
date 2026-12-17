@@ -1,0 +1,10 @@
+GET /Conta/Entrar -> HTTP 200; URL final: http://127.0.0.1:5270/Conta/Entrar
+POST /Conta/Entrar -> HTTP 200; URL final: http://127.0.0.1:5270/
+Login MVC autenticado; painel de gestão retornado.
+GET /Home/Modulo/disciplinas -> HTTP 200; URL final: http://127.0.0.1:5270/Home/Modulo/disciplinas
+POST /Home/Executar -> HTTP 200; URL final: http://127.0.0.1:5270/Home/Modulo/disciplinas
+Formulário MVC com antiforgery gravou disciplina; mensagem de sucesso confirmada.
+GET /Home/Modulo/turmas -> HTTP 200; URL final: http://127.0.0.1:5270/Home/Modulo/turmas
+GET /Home/Modulo/matriculas -> HTTP 200; URL final: http://127.0.0.1:5270/Home/Modulo/matriculas
+GET /swagger/v1/swagger.json -> HTTP 200
+Validação MVC e documento OpenAPI concluídos.

@@ -1,0 +1,14 @@
+@{ ViewData["Title"]="Nova conta"; }
+<h1>Criar conta institucional</h1>
+<p>Selecione o perfil e, para alunos ou professores, informe o ID do cadastro acadêmico.</p>
+@if(ViewBag.Erro!=null){<div class="alert alert-danger">@ViewBag.Erro</div>}
+<form asp-action="Criar" method="post" class="card p-4" style="max-width:700px">
+    <label for="nome">Nome completo</label><input class="form-control mb-3" name="nome" id="nome" required minlength="3" />
+    <label for="email">E-mail</label><input class="form-control mb-3" type="email" name="email" id="email" required />
+    <label for="senha">Senha inicial</label><input class="form-control mb-3" type="password" name="senha" id="senha" required minlength="10" autocomplete="new-password" />
+    <label for="perfil">Perfil</label><select class="form-select mb-3" name="perfil" id="perfil">
+        @foreach(var p in SCA.Infrastructure.Configuracao.Perfis){<option>@p</option>}
+    </select>
+    <label for="vinculo">ID do aluno/professor (quando aplicável)</label><input class="form-control mb-3" type="number" name="vinculo" id="vinculo" min="1" />
+    <button class="btn btn-primary">Criar conta</button>
+</form>

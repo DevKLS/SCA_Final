@@ -1,0 +1,25 @@
+Test run for /workspace/scratch/755ba449631d/work/SCA_Final/SCA.Tests/bin/Debug/net10.0/SCA.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.05]   Discovering: SCA.Tests
+[xUnit.net 00:00:00.10]   Discovered:  SCA.Tests
+[xUnit.net 00:00:00.13]   Starting:    SCA.Tests
+  Passed SCA.Tests.RegrasTests.ResultadoFinal(final: 6, esperado: Aprovado) [8 ms]
+  Passed SCA.Tests.RegrasTests.ResultadoFinal(final: 5.99, esperado: ReprovadoPorNota) [< 1 ms]
+  Passed SCA.Tests.RegrasTests.Resultado(p1: 7, p2: 7, frequencia: 75, esperado: Aprovado) [< 1 ms]
+  Passed SCA.Tests.RegrasTests.Resultado(p1: 5, p2: 5, frequencia: 100, esperado: EmAndamento) [< 1 ms]
+  Passed SCA.Tests.RegrasTests.Resultado(p1: 6, p2: 6, frequencia: 100, esperado: EmAndamento) [< 1 ms]
+  Passed SCA.Tests.RegrasTests.Resultado(p1: 4, p2: 5, frequencia: 100, esperado: ReprovadoPorNota) [< 1 ms]
+  Passed SCA.Tests.RegrasTests.Resultado(p1: 8, p2: 8, frequencia: 74, esperado: ReprovadoPorFrequencia) [< 1 ms]
+  Passed SCA.Tests.RegrasTests.CPFValidoEInvalido [1 ms]
+  Passed SCA.Tests.RegrasTests.Frequencia [1 ms]
+[xUnit.net 00:00:01.46]   Finished:    SCA.Tests
+  Passed SCA.Tests.RegrasTests.FluxoCompletoComBancoRelacional [1 s]
+  Passed SCA.Tests.RegrasTests.LimiteEPreRequisito [3 ms]
+  Passed SCA.Tests.RegrasTests.PrazoExpirado [< 1 ms]
+
+Test Run Successful.
+Total tests: 12
+     Passed: 12
+ Total time: 1.8473 Seconds
+VSTEST_ARTIFACTS_DIRECTORY environment variable was not found, falling back to a user-private temporary directory. This is most likely caused by an outdated Microsoft.NET.Test.Sdk package reference in the test project.

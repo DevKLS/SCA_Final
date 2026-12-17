@@ -1,0 +1,23 @@
+:root{--navy:#102b46;--teal:#087e83;--bg:#eef3f6;--ink:#142c42}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+.shell{max-width:1320px;margin:auto;padding:0 28px}
+.topbar{background:var(--navy);color:white;padding:17px 0}
+.nav-line{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.brand{color:#fff;text-decoration:none;font-size:1.55rem;font-weight:800;letter-spacing:.06em}
+.brand span{font-size:.85rem;font-weight:400;letter-spacing:normal;margin-left:10px;color:#d7e7ed}
+.content{padding-top:34px;padding-bottom:35px;min-height:80vh}
+h1{font-weight:750;letter-spacing:-.035em;margin-bottom:.6rem}
+h2{font-size:1.4rem;font-weight:700}
+.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-weight:700;font-size:.78rem;color:var(--teal)}
+.hero{background:#fff;padding:32px;border-radius:16px;border-left:6px solid var(--teal);margin-bottom:25px}
+.module-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.module-card{display:flex;flex-direction:column;text-decoration:none;background:#fff;color:var(--navy);border:1px solid #dce6eb;border-radius:12px;padding:25px;gap:12px;transition:box-shadow .15s}
+.module-card:hover{box-shadow:0 6px 20px #102b4618;color:var(--teal)}
+.module-card strong{font-size:1.2rem}.module-card span{color:var(--teal);font-size:.9rem}
+.card{border:1px solid #dce6eb;border-radius:12px}.btn-primary{background:var(--teal);border-color:var(--teal)}
+.btn-primary:hover{background:#05676c;border-color:#05676c}label{font-weight:600;margin-bottom:5px}
+table{font-size:.88rem}th{white-space:nowrap;color:var(--navy)!important;background:#f2f7fa!important}td{min-width:70px}
+.login-panel{max-width:470px;margin:60px auto;padding:32px;background:white;border-radius:16px;box-shadow:0 10px 35px #102b4618}
+.back{display:inline-block;margin-bottom:15px;color:var(--teal)}.foot{font-size:.85rem;color:#657a87;padding-bottom:25px}
+summary{cursor:pointer;color:var(--navy)}
+@media(max-width:600px){.brand span{display:none}.shell{padding-left:14px;padding-right:14px}.module-grid{grid-template-columns:1fr}.login-panel{margin:20px auto}}

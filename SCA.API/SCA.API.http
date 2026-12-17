@@ -1,0 +1,33 @@
+@base = https://localhost:7170
+# Não salvar token ou credenciais reais no repositório.
+GET {{base}}/api/status
+
+###
+POST {{base}}/api/login
+Content-Type: application/json
+
+{
+  "email": "INFORME_EMAIL",
+  "senha": "INFORME_SENHA"
+}
+
+###
+GET {{base}}/api/modulos
+Authorization: Bearer INFORME_ACCESS_TOKEN
+
+###
+GET {{base}}/api/disciplinas
+Authorization: Bearer INFORME_ACCESS_TOKEN
+
+###
+POST {{base}}/api/disciplinas/criar
+Authorization: Bearer INFORME_ACCESS_TOKEN
+Content-Type: application/json
+
+{
+  "codigo": "D001",
+  "nome": "Programação",
+  "creditos": "4",
+  "carga": "80",
+  "descricao": "Disciplina de exemplo"
+}
